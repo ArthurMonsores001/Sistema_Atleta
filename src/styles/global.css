@@ -1431,10 +1431,8 @@ textarea {
     border-bottom: 1px solid var(--linha);
   }
 
-  /* Mobile: lista em faixa horizontal, sem scroll vertical aninhado.
-     ponytail: com centenas de jogadores a faixa fica longa; a busca acima filtra. */
   .lista-jogadores {
-    position: relative; /* contém os .sr-only absolutos e evita scroll horizontal da página */
+    position: relative;
     display: flex;
     gap: 0.5rem;
     overflow-x: auto;
@@ -1449,7 +1447,7 @@ textarea {
   }
 
   .lista-jogadores .item-jogador {
-    border: 1px solid var(--rule);
+    border: 1px solid var(--linha);
   }
 
   .lista-jogadores .vazio {
