@@ -1,0 +1,30 @@
+:root {
+  color-scheme: light dark;
+
+  --grass: #1c5e38;
+  --deep: #0e2a1b;
+  --yellow: #e9b500;
+
+  --chalk: light-dark(#f6f8f4, #0a1510);
+  --surface: light-dark(#ffffff, #11221a);
+  --ink: light-dark(#112218, #e4ede7);
+  --mute: light-dark(#53655a, #9cb0a3);
+  --rule: light-dark(#d4ddd6, #26392e);
+  --red: light-dark(#c8102e, #ff6b7d);
+  --ok: light-dark(#1b7a44, #52c487);
+  --yellow-ink: light-dark(#8a6800, #f0c53a);
+  --grass-ink: light-dark(#1c5e38, #6fd39a);
+  --grass-soft: light-dark(#e6f0e9, #173326);
+  --on-deep: #f6f8f4;
+  --on-deep-mute: #a9c2b2;
+  --pip-sem: light-dark(#a3ada6, #5d6b62);
+  --macro-p: light-dark(#1c5e38, #3f9a66);
+  --macro-c: #e9b500;
+  --macro-g: light-dark(#53655a, #8aa094);
+
+  --raio: 12px;
+  --raio-p: 8px;
+  --alvo: 44px;
+  --fonte-titulo: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --fonte-texto: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
