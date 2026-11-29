@@ -8,6 +8,14 @@ export type EquacaoTMB = 'cunningham' | 'mifflin' | 'hb'
 export type DiaDieta = 'jogo' | 'treino'
 export type Pe = 'Direito' | 'Esquerdo' | 'Ambidestro'
 export type Dobra = 'peitoral' | 'axilar' | 'triceps' | 'subescapular' | 'abdominal' | 'suprailiaca' | 'coxa'
+export type Circunferencia =
+  | 'bracoRelaxado'
+  | 'bracoContraido'
+  | 'torax'
+  | 'coxaDireita'
+  | 'coxaEsquerda'
+  | 'panturrilhaDireita'
+  | 'panturrilhaEsquerda'
 export type Perfil = 'nutricionista' | 'preparador' | 'psicologo'
 export type Nivel = 'ok' | 'atencao' | 'risco' | 'sem'
 export type TipoConsulta =
@@ -30,6 +38,7 @@ export interface Avaliacao {
   tmb: EquacaoTMB
   fatorAtividade: number
   dobras: Partial<Record<Dobra, number>>
+  circunferencias?: Partial<Record<Circunferencia, number>>
 }
 
 export interface ItemAlimento {
@@ -51,6 +60,7 @@ export interface Refeicao {
 
 export interface Dieta {
   meta: number | null
+  agua?: number | null
   dia: DiaDieta
   orientacoes: string
   refeicoes: Refeicao[]

@@ -1,7 +1,8 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import type { Jogador as TJogador, Perfil } from '../types'
 import { useApp } from '../store/AppContext.tsx'
-import { idadeEm } from '../lib/calculos.ts'
+import { idadeEm, statusJogador } from '../lib/calculos.ts'
+import { StatusPip } from '../components/StatusPip.tsx'
 import { hojeISO } from '../lib/format.ts'
 import { Perfil as AbaPerfil } from './abas/Perfil.tsx'
 import { Antropometria } from './abas/Antropometria.tsx'
@@ -38,6 +39,7 @@ export function Jogador({ jogador: j, onPedirPsicologo, onExcluido }: Props) {
   const aba = abas.includes(escolhida) ? escolhida : 'perfil'
   const botoes = useRef<Partial<Record<Aba, HTMLButtonElement | null>>>({})
   const idade = j.nascimento ? idadeEm(j.nascimento, hojeISO()) : null
+  const status = statusJogador(j)
 
   function teclado(e: KeyboardEvent) {
     const i = abas.indexOf(aba)
@@ -63,7 +65,7 @@ export function Jogador({ jogador: j, onPedirPsicologo, onExcluido }: Props) {
         <span className="selo" aria-label={`Camisa ${j.camisa}`}>
           {j.camisa || '-'}
         </span>
-        <div>
+        <div className="ficha-texto">
           <h1>{j.nome}</h1>
           <p className="ficha-dados">
             <span>{j.posicao}</span>
@@ -72,6 +74,9 @@ export function Jogador({ jogador: j, onPedirPsicologo, onExcluido }: Props) {
             <span>Pé {j.pe.toLowerCase()}</span>
           </p>
         </div>
+        <span className={`chip-status chip-${status.nivel}`}>
+          <StatusPip nivel={status.nivel} comTexto />
+        </span>
       </div>
 
       <div className="abas" role="tablist" aria-label="Seções do jogador" onKeyDown={teclado}>

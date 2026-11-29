@@ -64,7 +64,13 @@ export function gerarPdfDieta(j: Jogador): string {
       [rotulo('Posição'), j.posicao, rotulo('Categoria'), j.categoria],
       [rotulo('Camisa'), j.camisa || '-', rotulo('Peso de referência'), peso ? `${fmt(peso)} kg` : 'Sem avaliação'],
       [rotulo('Dia do microciclo'), NOME_DIA[d.dia], rotulo('Meta de energia'), d.meta ? `${fmt(d.meta, 0)} kcal` : 'Não definida'],
-      [rotulo('Total planejado'), `${fmt(total.kcal, 0)} kcal`, rotulo('Restrição alimentar'), j.restricoes || 'Nenhuma'],
+      [
+        rotulo('Total planejado'),
+        `${fmt(total.kcal, 0)} kcal`,
+        rotulo('Meta de água'),
+        d.agua ? `${fmt(d.agua / 1000, 1)} litros por dia` : 'Não definida',
+      ],
+      [rotulo('Restrição alimentar'), { content: j.restricoes || 'Nenhuma', colSpan: 3 }],
     ],
   })
 

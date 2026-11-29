@@ -1,6 +1,7 @@
 import type {
   Avaliacao,
   BemEstar,
+  Circunferencia,
   Densidade,
   Dieta,
   DiaDieta,
@@ -23,6 +24,37 @@ export const DOBRAS: { chave: Dobra; nome: string }[] = [
   { chave: 'suprailiaca', nome: 'Suprailíaca' },
   { chave: 'coxa', nome: 'Coxa' },
 ]
+
+export const CIRCUNFERENCIAS: { chave: Circunferencia; nome: string }[] = [
+  { chave: 'bracoRelaxado', nome: 'Braço relaxado' },
+  { chave: 'bracoContraido', nome: 'Braço contraído' },
+  { chave: 'torax', nome: 'Tórax' },
+  { chave: 'coxaDireita', nome: 'Coxa direita' },
+  { chave: 'coxaEsquerda', nome: 'Coxa esquerda' },
+  { chave: 'panturrilhaDireita', nome: 'Panturrilha direita' },
+  { chave: 'panturrilhaEsquerda', nome: 'Panturrilha esquerda' },
+]
+
+export function diferenca(a?: number, b?: number): number | null {
+  return a && b ? Math.abs(a - b) : null
+}
+
+export const ML_POR_KG = 35
+export const REPOSICAO_POR_KG = 1500
+
+export interface SugestaoAgua {
+  base: number
+  reposicao: number
+  total: number
+}
+
+export function sugestaoAgua(peso: number | null, ultimaSessao?: Pick<Sessao, 'pesoAntes' | 'pesoDepois'>): SugestaoAgua | null {
+  if (!peso) return null
+  const perdido = ultimaSessao?.pesoAntes && ultimaSessao.pesoDepois != null ? ultimaSessao.pesoAntes - ultimaSessao.pesoDepois : 0
+  const base = Math.round(peso * ML_POR_KG)
+  const reposicao = Math.round(Math.max(0, perdido) * REPOSICAO_POR_KG)
+  return { base, reposicao, total: base + reposicao }
+}
 
 function virgula(n: number, casas: number): string {
   return n.toFixed(casas).replace('.', ',')

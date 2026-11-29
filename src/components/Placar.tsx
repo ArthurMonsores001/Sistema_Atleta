@@ -11,9 +11,9 @@ export function Placar({ celulas }: { celulas: CelulaPlacar[] }) {
   return (
     <dl className="placar">
       {celulas.map((c) => (
-        <div className="placar-celula" key={c.rotulo}>
+        <div className={`placar-celula placar-${c.nivel ?? 'neutro'}`} key={c.rotulo}>
           <dt>{c.rotulo}</dt>
-          <dd className={`placar-valor${c.nivel ? ` placar-${c.nivel}` : ''}`}>{c.valor}</dd>
+          <dd className="placar-valor">{c.valor}</dd>
           {c.detalhe && <dd className="placar-detalhe">{c.detalhe}</dd>}
         </div>
       ))}

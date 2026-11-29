@@ -11,7 +11,7 @@ export function refeicoesPadrao(): Refeicao[] {
 }
 
 export function dietaVazia(): Dieta {
-  return { meta: null, dia: 'treino', orientacoes: '', refeicoes: refeicoesPadrao() }
+  return { meta: null, agua: null, dia: 'treino', orientacoes: '', refeicoes: refeicoesPadrao() }
 }
 
 type DadosBase = Pick<Jogador, 'nome' | 'sexo' | 'nascimento' | 'posicao' | 'categoria' | 'camisa' | 'pe' | 'objetivo'>
@@ -89,6 +89,7 @@ function avaliacao(
   altura: number,
   [triceps, subescapular, suprailiaca, abdominal]: [number, number, number, number],
   medidas: { cintura?: number; quadril?: number } = {},
+  difCoxa = 0.6,
 ): Avaliacao {
   return {
     id: uid(),
@@ -101,6 +102,23 @@ function avaliacao(
     tmb: 'cunningham',
     fatorAtividade: 1.725,
     dobras: { triceps, subescapular, suprailiaca, abdominal },
+    circunferencias: circunferenciasDe(peso, altura, difCoxa),
+  }
+}
+
+function circunferenciasDe(peso: number, altura: number, difCoxa: number) {
+  const r = (n: number) => Math.round(n * 10) / 10
+  const braco = r(peso * 0.39)
+  const coxa = r(peso * 0.73)
+  const panturrilha = r(peso * 0.5)
+  return {
+    bracoRelaxado: braco,
+    bracoContraido: r(braco + 2.4),
+    torax: r(altura * 0.55),
+    coxaDireita: coxa,
+    coxaEsquerda: r(coxa - difCoxa),
+    panturrilhaDireita: panturrilha,
+    panturrilhaEsquerda: r(panturrilha - 0.3),
   }
 }
 
@@ -111,6 +129,7 @@ function item(alimento: string, quantidade: string, kcal: number, p: number, c: 
 function dietaLucas(): Dieta {
   return {
     meta: 3200,
+    agua: 3500,
     dia: 'treino',
     orientacoes:
       'Beber 500 ml de água 2 horas antes do treino e repor 150% do peso perdido depois da sessão. Evitar laticínios com lactose e preferir as versões sem lactose. Fazer a refeição pré-treino pelo menos 1 hora antes do início.',
@@ -295,7 +314,7 @@ export function criarSeed(): Jogador[] {
         historicoClinico: 'Lesão muscular grau 1 no posterior da coxa direita há 3 meses.',
         avaliacoes: [
           avaliacao(65, 80, 182, [9, 10, 11, 14], { cintura: 82, quadril: 97 }),
-          avaliacao(9, 79, 182, [9, 10, 12, 15], { cintura: 82, quadril: 97 }),
+          avaliacao(9, 79, 182, [9, 10, 12, 15], { cintura: 82, quadril: 97 }, -1.8),
         ],
         sessoes: gerarSessoes({
           peso: 79,

@@ -1,7 +1,14 @@
 import { useState } from 'react'
-import type { Avaliacao, Densidade, Dobra, EquacaoTMB, Jogador, Protocolo } from '../../types'
+import type { Avaliacao, Circunferencia, Densidade, Dobra, EquacaoTMB, Jogador, Protocolo } from '../../types'
 import { useApp } from '../../store/AppContext.tsx'
-import { DOBRAS, dobrasDoProtocolo, resultadoAvaliacao, ultimaAvaliacao } from '../../lib/calculos.ts'
+import {
+  CIRCUNFERENCIAS,
+  DOBRAS,
+  diferenca,
+  dobrasDoProtocolo,
+  resultadoAvaliacao,
+  ultimaAvaliacao,
+} from '../../lib/calculos.ts'
 import {
   FATORES,
   NOME_DENSIDADE,
@@ -28,10 +35,20 @@ function formDe(j: Jogador) {
     densidade: u?.densidade ?? ('siri' as Densidade),
     tmb: u?.tmb ?? ('cunningham' as EquacaoTMB),
     dobras: Object.fromEntries(DOBRAS.map((d) => [d.chave, texto(u?.dobras[d.chave])])) as Record<Dobra, string>,
+    circ: Object.fromEntries(
+      CIRCUNFERENCIAS.map((c) => [c.chave, texto(u?.circunferencias?.[c.chave])]),
+    ) as Record<Circunferencia, string>,
   }
 }
 
 type Form = ReturnType<typeof formDe>
+
+function ladoMenor(direita?: number, esquerda?: number): string {
+  const d = diferenca(direita, esquerda)
+  if (d == null) return '-'
+  if (d === 0) return 'sem diferença'
+  return `${fmt(d)} cm, ${direita! < esquerda! ? 'direita' : 'esquerda'} menor`
+}
 
 function avaliacaoDe(f: Form): Avaliacao {
   const dobras: Partial<Record<Dobra, number>> = {}
@@ -39,7 +56,13 @@ function avaliacaoDe(f: Form): Avaliacao {
     const v = numero(f.dobras[d.chave])
     if (v != null) dobras[d.chave] = v
   }
+  const circunferencias: Partial<Record<Circunferencia, number>> = {}
+  for (const c of CIRCUNFERENCIAS) {
+    const v = numero(f.circ[c.chave])
+    if (v != null && v > 0) circunferencias[c.chave] = v
+  }
   return {
+    circunferencias,
     id: uid(),
     data: f.data,
     peso: numero(f.peso) ?? 0,
@@ -75,6 +98,9 @@ export function Antropometria({ jogador: j }: { jogador: Jogador }) {
       return { av, r, variacao: r.gordura != null && anterior != null ? r.gordura - anterior : null }
     })
     .reverse()
+  const comCirc = linhas.filter(
+    ({ av }) => av.cintura || av.quadril || Object.keys(av.circunferencias ?? {}).length > 0,
+  )
 
   return (
     <>
@@ -182,6 +208,27 @@ export function Antropometria({ jogador: j }: { jogador: Jogador }) {
             </div>
           </fieldset>
 
+          <fieldset className="dobras">
+            <legend>Circunferências (cm)</legend>
+            <p className="mute pequeno">Opcionais. Medir os membros dos dois lados ajuda a ver diferenças no retorno de lesão.</p>
+            <div className="grade-dobras">
+              {CIRCUNFERENCIAS.map((c) => (
+                <label key={c.chave} className="campo">
+                  <span>{c.nome}</span>
+                  <input
+                    type="number"
+                    step="0.1"
+                    min="0"
+                    max="200"
+                    inputMode="decimal"
+                    value={f.circ[c.chave]}
+                    onChange={(e) => mudar('circ', { ...f.circ, [c.chave]: e.target.value })}
+                  />
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
           <div className="acoes acoes-esquerda">
             <button type="submit" className="botao botao-primario">
               Salvar avaliação
@@ -209,6 +256,12 @@ export function Antropometria({ jogador: j }: { jogador: Jogador }) {
             <dd className="num">{res?.massaMagra == null ? '-' : `${fmt(res.massaMagra)} kg`}</dd>
             <dt>Relação cintura/quadril</dt>
             <dd className="num">{fmt(res?.rcq, 2)}</dd>
+            <dt>Diferença entre as coxas</dt>
+            <dd className="num">{ladoMenor(nova.circunferencias?.coxaDireita, nova.circunferencias?.coxaEsquerda)}</dd>
+            <dt>Diferença entre as panturrilhas</dt>
+            <dd className="num">
+              {ladoMenor(nova.circunferencias?.panturrilhaDireita, nova.circunferencias?.panturrilhaEsquerda)}
+            </dd>
           </dl>
           <p className="aviso-pequeno">Em jogadores, o IMC tende a superestimar o excesso de peso, porque não separa músculo de gordura.</p>
           <h3>Taxa metabólica basal</h3>
@@ -283,6 +336,43 @@ export function Antropometria({ jogador: j }: { jogador: Jogador }) {
           </div>
         )}
       </section>
+
+      {comCirc.length > 0 && (
+        <section className="painel">
+          <h2>Circunferências por avaliação</h2>
+          <div className="tabela-rolagem">
+            <table className="tabela">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th className="num">Cintura</th>
+                  <th className="num">Quadril</th>
+                  {CIRCUNFERENCIAS.map((c) => (
+                    <th key={c.chave} className="num">
+                      {c.nome}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {comCirc.map(({ av }) => (
+                  <tr key={av.id}>
+                    <td>{dataBR(av.data)}</td>
+                    <td className="num">{fmt(av.cintura)}</td>
+                    <td className="num">{fmt(av.quadril)}</td>
+                    {CIRCUNFERENCIAS.map((c) => (
+                      <td key={c.chave} className="num">
+                        {fmt(av.circunferencias?.[c.chave])}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mute pequeno">Valores em centímetros, da avaliação mais recente para a mais antiga.</p>
+        </section>
+      )}
     </>
   )
 }

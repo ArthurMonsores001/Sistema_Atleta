@@ -1,8 +1,16 @@
 import { useState } from 'react'
 import type { DiaDieta, Dieta as TDieta, Jogador, Refeicao } from '../../types'
 import { useApp } from '../../store/AppContext.tsx'
-import { analiseMacros, resultadoAvaliacao, totaisItens, ultimaAvaliacao } from '../../lib/calculos.ts'
-import { NOME_DIA, fmt, numero, ordenarRefeicoes, texto, uid } from '../../lib/format.ts'
+import {
+  ML_POR_KG,
+  analiseMacros,
+  ordenarSessoes,
+  resultadoAvaliacao,
+  sugestaoAgua,
+  totaisItens,
+  ultimaAvaliacao,
+} from '../../lib/calculos.ts'
+import { NOME_DIA, dataBR, fmt, numero, ordenarRefeicoes, texto, uid } from '../../lib/format.ts'
 import { ConfirmButton } from '../../components/ConfirmButton.tsx'
 
 type Alterar = (fn: (d: TDieta) => TDieta) => void
@@ -163,6 +171,11 @@ export function Dieta({ jogador: j }: { jogador: Jogador }) {
   const get = av ? resultadoAvaliacao(av, j).get : null
   const { total, linhas } = analiseMacros(d, peso)
   const [meta, setMeta] = useState(texto(d.meta))
+  const [agua, setAgua] = useState(texto(d.agua))
+  const pesagem = ordenarSessoes(j.sessoes)
+    .filter((s) => s.pesoAntes && s.pesoDepois != null)
+    .at(-1)
+  const sugestao = sugestaoAgua(peso, pesagem)
   const [novaRef, setNovaRef] = useState({ nome: '', hora: '' })
   const [status, setStatus] = useState('')
   const mudarDieta: Alterar = (fn) => alterar(j.id, (x) => ({ ...x, dieta: fn(x.dieta) }))
@@ -325,6 +338,68 @@ export function Dieta({ jogador: j }: { jogador: Jogador }) {
           )}
         </section>
       </div>
+
+      <section className="painel">
+        <h2>Hidratação</h2>
+        <div className="duas-colunas">
+          <div>
+            <p className="resultado-destaque">
+              <span className="numero-grande">{d.agua ? fmt(d.agua / 1000, 1) : '-'}</span>
+              <span className="mute">{d.agua ? 'litros de água por dia' : 'meta de água não definida'}</span>
+            </p>
+            <form
+              className="linha-meta"
+              onSubmit={(e) => {
+                e.preventDefault()
+                const v = numero(agua)
+                mudarDieta((x) => ({ ...x, agua: v && v > 0 ? Math.round(v) : null }))
+              }}
+            >
+              <label className="campo">
+                <span>Meta de água (ml)</span>
+                <input
+                  type="number"
+                  min="0"
+                  max="15000"
+                  step="50"
+                  inputMode="numeric"
+                  value={agua}
+                  onChange={(e) => setAgua(e.target.value)}
+                />
+              </label>
+              <button type="submit" className="botao">
+                Salvar meta de água
+              </button>
+            </form>
+            <button
+              type="button"
+              className="link"
+              disabled={!sugestao}
+              onClick={() => {
+                setAgua(String(sugestao!.total))
+                mudarDieta((x) => ({ ...x, agua: sugestao!.total }))
+              }}
+            >
+              {sugestao ? `Usar a sugestão (${fmt(sugestao.total, 0)} ml)` : 'Sem avaliação para calcular a sugestão'}
+            </button>
+          </div>
+          <dl className="resumo">
+            <dt>Base ({ML_POR_KG} ml por kg)</dt>
+            <dd className="num">{sugestao ? `${fmt(sugestao.base, 0)} ml` : '-'}</dd>
+            <dt>Reposição da última pesagem</dt>
+            <dd className="num">
+              {!sugestao ? '-' : pesagem ? `${fmt(sugestao.reposicao, 0)} ml` : 'sem pesagem'}
+            </dd>
+            <dt>Sugestão do dia</dt>
+            <dd className="num">{sugestao ? `${fmt(sugestao.total, 0)} ml` : '-'}</dd>
+          </dl>
+        </div>
+        <p className="aviso-pequeno">
+          A reposição usa 150% do peso perdido na última sessão com pesagem
+          {pesagem ? ` (${dataBR(pesagem.data)}, ${pesagem.micro})` : ''}, ou 1,5 litro por kg. A base de {ML_POR_KG}{' '}
+          ml por kg é uma estimativa geral; o profissional ajusta conforme clima, suor e urina.
+        </p>
+      </section>
 
       <section className="painel">
         <h2>Refeições</h2>

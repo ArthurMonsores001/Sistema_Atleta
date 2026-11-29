@@ -53,6 +53,7 @@ S é a soma das dobras do protocolo, em mm. A idade é calculada na data da aval
   - Mulheres: D = 1,097 − 0,00046971·S + 0,00000056·S² − 0,00012828·idade
 - Densidade para %G: Siri %G = 495/D − 450; Brozek %G = (4,57/D − 4,142) × 100.
 - Massa gorda = peso × %G / 100; massa magra = peso − massa gorda; RCQ = cintura / quadril.
+- Circunferências opcionais (cm): braço relaxado, braço contraído, tórax, coxa e panturrilha dos dois lados. O app mostra a diferença em cm entre direita e esquerda e qual lado é menor.
 
 **Energia**
 
@@ -73,6 +74,7 @@ S é a soma das dobras do protocolo, em mm. A idade é calculada na data da aval
 **Dieta**
 
 - Carboidrato: 6 a 8 g/kg em MD-1, dia de jogo e MD+1; 3 a 8 g/kg nos demais dias de treino. Proteína e gordura ficam a critério do profissional.
+- Água: sugestão diária = 35 ml × peso (kg) + reposição de 1,5 litro por kg perdido na última sessão com pesagem (150% do peso perdido). A meta salva aparece na Dieta e no PDF. A base de 35 ml/kg é uma estimativa geral; o profissional ajusta conforme clima, taxa de suor e cor da urina.
 
 ## Fontes
 
@@ -80,6 +82,7 @@ S é a soma das dobras do protocolo, em mm. A idade é calculada na data da aval
 - Foster C. et al. A new approach to monitoring exercise training. *Journal of Strength and Conditioning Research*, 2001.
 - Faulkner J. A. Physiology of swimming and diving, 1968. Jackson A. S. e Pollock M. L., 1978 e 1980. Siri W. E., 1961. Brozek J. et al., 1963.
 - Cunningham J. J., 1980. Mifflin M. D. et al., 1990. Harris J. A. e Benedict F. G., 1918.
+- Sawka M. N. et al. American College of Sports Medicine position stand: exercise and fluid replacement. *Medicine & Science in Sports & Exercise*, 2007 (reposição de 150% do peso perdido).
 - Gabbett T. J. The training-injury prevention paradox. *British Journal of Sports Medicine*, 2016 (razão aguda:crônica).
 - McLean B. D. et al., 2010 (questionário de bem-estar).
 

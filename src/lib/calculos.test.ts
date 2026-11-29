@@ -3,6 +3,8 @@ import {
   analiseMacros,
   cargas,
   classificaIMC,
+  diferenca,
+  sugestaoAgua,
   faixaRazao,
   idadeEm,
   imc,
@@ -32,6 +34,12 @@ assert.equal(faixaRazao(1.3).nivel, 'ok')
 assert.equal(faixaRazao(1.31).nivel, 'atencao')
 assert.equal(faixaRazao(1.51).nivel, 'risco')
 assert.equal(faixaRazao(0.79).nivel, 'atencao')
+
+assert.deepEqual(sugestaoAgua(70, { pesoAntes: 70, pesoDepois: 69 }), { base: 2450, reposicao: 1500, total: 3950 })
+assert.deepEqual(sugestaoAgua(70), { base: 2450, reposicao: 0, total: 2450 })
+assert.equal(sugestaoAgua(null), null)
+assert.equal(diferenca(52.6, 54.4)?.toFixed(1), '1.8')
+assert.equal(diferenca(52.6), null)
 
 const seed = criarSeed()
 const jogador = (nome: string) => seed.find((j) => j.nome === nome)!

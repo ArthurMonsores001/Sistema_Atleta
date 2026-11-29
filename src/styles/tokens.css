@@ -1,30 +1,35 @@
 :root {
   color-scheme: light dark;
 
-  --grass: #1c5e38;
-  --deep: #0e2a1b;
-  --yellow: #e9b500;
+  --fundo: light-dark(#f2f6f6, #0e1a1c);
+  --superficie: light-dark(#ffffff, #152427);
+  --superficie-2: light-dark(#f7fafa, #1a2d31);
+  --tinta: light-dark(#1d3a40, #e2eeef);
+  --mudo: light-dark(#5b767b, #93adb1);
+  --linha: light-dark(#dbe6e7, #263b3f);
+  --linha-forte: light-dark(#c3d4d6, #36504f);
 
-  --chalk: light-dark(#f6f8f4, #0a1510);
-  --surface: light-dark(#ffffff, #11221a);
-  --ink: light-dark(#112218, #e4ede7);
-  --mute: light-dark(#53655a, #9cb0a3);
-  --rule: light-dark(#d4ddd6, #26392e);
-  --red: light-dark(#c8102e, #ff6b7d);
-  --ok: light-dark(#1b7a44, #52c487);
-  --yellow-ink: light-dark(#8a6800, #f0c53a);
-  --grass-ink: light-dark(#1c5e38, #6fd39a);
-  --grass-soft: light-dark(#e6f0e9, #173326);
-  --on-deep: #f6f8f4;
-  --on-deep-mute: #a9c2b2;
-  --pip-sem: light-dark(#a3ada6, #5d6b62);
-  --macro-p: light-dark(#1c5e38, #3f9a66);
-  --macro-c: #e9b500;
-  --macro-g: light-dark(#53655a, #8aa094);
+  --primaria: light-dark(#2c7a80, #6cc3c8);
+  --primaria-forte: light-dark(#225f64, #8fd5d9);
+  --primaria-suave: light-dark(#e2f0f0, #1b383b);
+  --sobre-primaria: light-dark(#ffffff, #0e1a1c);
 
+  --ok: light-dark(#2b8566, #5fcf9f);
+  --ok-suave: light-dark(#e3f3ec, #163a2c);
+  --atencao: light-dark(#93660c, #f0c463);
+  --atencao-cor: #eab23a;
+  --atencao-suave: light-dark(#fbf1dc, #3a2f17);
+  --risco: light-dark(#b8394f, #ff8a9b);
+  --risco-suave: light-dark(#fbe6e9, #3d1d24);
+  --sem: light-dark(#a7b6b8, #55686b);
+
+  --macro-p: var(--primaria);
+  --macro-c: #eab23a;
+  --macro-g: light-dark(#9fb4b7, #6f878b);
+
+  --raio-g: 18px;
   --raio: 12px;
-  --raio-p: 8px;
+  --raio-p: 10px;
   --alvo: 44px;
-  --fonte-titulo: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
-  --fonte-texto: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
