@@ -1,25 +1,23 @@
 # Raia
 
-Protótipo web de saúde e desempenho para jogadores de futebol de base (Sub-15 ao Profissional). Trabalho de extensão: sem backend, com dados fictícios salvos no navegador.
+Este sistema foi desenvolvido pelo grupo **Master of Codes** para um projeto de gestão de atletas na área da saúde. O objetivo é um **protótipo para apresentação**: mostrar como o sistema funciona e como ele aparece na tela. Ele atende jogadores de futebol de base (Sub-15 ao Profissional) e é um trabalho de extensão.
 
-## Como rodar
+## Protótipo somente no navegador
 
-Requer Node 22.18 ou mais recente.
+O Raia roda apenas no navegador, **sem backend** para salvar dados. Tudo o que é cadastrado fica salvo só no navegador usado (`localStorage`), e os dados de exemplo são fictícios. Não há login individual, sincronização entre aparelhos nem backup. Veja os limites em [Limitações](#limitações).
 
-```bash
-npm install
-npm run dev
-```
+## Áreas do sistema
 
-Abra o endereço mostrado no terminal (normalmente http://localhost:5173).
-
-Outros comandos:
-
-| Comando | O que faz |
+| Área | O que faz |
 |---|---|
-| `npm run build` | Checa os tipos e gera a versão de produção em `dist/` |
-| `npm run preview` | Serve a versão de produção localmente |
-| `npm test` | Roda a checagem das fórmulas e dos dados de exemplo (`src/lib/calculos.test.ts`) |
+| Elenco | Visão geral do time: quem precisa de atenção, gordura média por posição e painel por jogador |
+| Perfil | Dados do jogador e situação atual |
+| Antropometria | Medidas do corpo e composição corporal (percentual de gordura, massa magra, IMC) |
+| Dieta | Estimativa de gasto de energia e orientação de carboidrato por dia de treino ou jogo |
+| Desempenho | Carga de treino, bem-estar e alertas (liberado, atenção ou risco) |
+| Psicologia | Anotações psicológicas, com acesso restrito a um perfil |
+
+Também gera relatório em PDF.
 
 ## Stack
 
