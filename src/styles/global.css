@@ -1254,8 +1254,29 @@ textarea {
     max-height: none;
   }
 
+  /* Mobile: lista em faixa horizontal, sem scroll vertical aninhado.
+     ponytail: com centenas de jogadores a faixa fica longa; a busca acima filtra. */
   .lista-jogadores {
-    max-height: 18rem;
+    position: relative; /* contém os .sr-only absolutos e evita scroll horizontal da página */
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x proximity;
+    padding-bottom: 0.25rem;
+  }
+
+  .lista-jogadores > li {
+    flex: 0 0 min(15rem, 80%);
+    scroll-snap-align: start;
+  }
+
+  .lista-jogadores .item-jogador {
+    border: 1px solid var(--rule);
+  }
+
+  .lista-jogadores .vazio {
+    flex: 1;
   }
 
   .placar {
