@@ -57,6 +57,9 @@ export function Desempenho({ jogador: j }: { jogador: Jogador }) {
     setF((x) => ({ ...x, [k]: v }))
     setAviso('')
   }
+  const pesoAntes = numero(f.pesoAntes)
+  const pesoDepois = numero(f.pesoDepois)
+  const ganhoPeso = pesoAntes != null && pesoDepois != null && pesoAntes > 0 && pesoDepois > pesoAntes
 
   const st = statusJogador(j)
   const ordenadas = ordenarSessoes(j.sessoes)
@@ -173,12 +176,16 @@ export function Desempenho({ jogador: j }: { jogador: Jogador }) {
 
       <form
         className="painel"
+        noValidate
         onSubmit={(e) => {
           e.preventDefault()
           const minutos = numero(f.minutos)
           const pse = numero(f.pse)
-          if (!f.data || minutos == null || minutos <= 0) return setAviso('Informe a data e os minutos da sessão.')
-          if (pse == null || pse < 0 || pse > 10) return setAviso('A PSE deve ficar entre 0 e 10.')
+          if (!f.data || minutos == null) return setAviso('Informe a data e os minutos da sessão.')
+          if (f.data > hojeISO()) return setAviso('A data da sessão não pode ser no futuro.')
+          if (minutos < 1 || minutos > 300) return setAviso('Os minutos devem ficar entre 1 e 300.')
+          if (pse == null) return setAviso('Informe a PSE da sessão.')
+          if (pse < 0 || pse > 10) return setAviso('A PSE deve ficar entre 0 e 10.')
           const opcional = (k: CampoNum) => {
             const v = numero(f[k])
             return v != null && v >= 0 ? v : undefined
@@ -255,6 +262,11 @@ export function Desempenho({ jogador: j }: { jogador: Jogador }) {
               <input type="number" min="0" step="0.1" inputMode="decimal" value={f.pesoDepois} onChange={(e) => mudar('pesoDepois', e.target.value)} />
             </label>
           </div>
+          {ganhoPeso && (
+            <p className="aviso-pequeno" role="status">
+              O peso depois está maior que o peso antes: houve ganho de peso na sessão.
+            </p>
+          )}
         </fieldset>
 
         <fieldset className="grupo">
