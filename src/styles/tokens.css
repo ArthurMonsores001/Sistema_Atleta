@@ -1,35 +1,43 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --fundo: light-dark(#f2f6f6, #0e1a1c);
-  --superficie: light-dark(#ffffff, #152427);
-  --superficie-2: light-dark(#f7fafa, #1a2d31);
-  --tinta: light-dark(#1d3a40, #e2eeef);
-  --mudo: light-dark(#5b767b, #93adb1);
-  --linha: light-dark(#dbe6e7, #263b3f);
-  --linha-forte: light-dark(#c3d4d6, #36504f);
+  --fundo: #f4f6f2;
+  --superficie: #ffffff;
+  --superficie-2: #f6f8f4;
+  --tinta: #172f28;
+  --mudo: #5a6d62;
+  --linha: #dce3db;
+  --linha-forte: #bbcbbf;
 
-  --primaria: light-dark(#2c7a80, #6cc3c8);
-  --primaria-forte: light-dark(#225f64, #8fd5d9);
-  --primaria-suave: light-dark(#e2f0f0, #1b383b);
-  --sobre-primaria: light-dark(#ffffff, #0e1a1c);
+  --primaria: #387859;
+  --primaria-forte: #184a37;
+  --primaria-suave: #e4efd9;
+  --sobre-primaria: #ffffff;
 
-  --ok: light-dark(#2b8566, #5fcf9f);
-  --ok-suave: light-dark(#e3f3ec, #163a2c);
-  --atencao: light-dark(#93660c, #f0c463);
-  --atencao-cor: #eab23a;
-  --atencao-suave: light-dark(#fbf1dc, #3a2f17);
-  --risco: light-dark(#b8394f, #ff8a9b);
-  --risco-suave: light-dark(#fbe6e9, #3d1d24);
-  --sem: light-dark(#a7b6b8, #55686b);
+  --lateral: #102c23;
+  --lateral-texto: #cfdbd2;
+  --lateral-mudo: #a1b7aa;
+  --lateral-linha: #2a4639;
+  --destaque: #c8ef89;
+  --destaque-borda: #bcdf82;
+  --sobre-destaque: #15372b;
+
+  --ok: #256337;
+  --ok-suave: #dff3dc;
+  --atencao: #835511;
+  --atencao-cor: #e0a83a;
+  --atencao-suave: #fff1d5;
+  --risco: #953c31;
+  --risco-suave: #fce3df;
+  --sem: #a3b1a7;
 
   --macro-p: var(--primaria);
-  --macro-c: #eab23a;
-  --macro-g: light-dark(#9fb4b7, #6f878b);
+  --macro-c: #e0a83a;
+  --macro-g: #a5d959;
 
-  --raio-g: 18px;
+  --raio-g: 14px;
   --raio: 12px;
-  --raio-p: 10px;
+  --raio-p: 9px;
   --alvo: 44px;
-  --fonte: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte: 'Segoe UI', Arial, system-ui, -apple-system, sans-serif;
 }
