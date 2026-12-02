@@ -1630,6 +1630,77 @@ h2 {
   }
 }
 
+.lateral-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+  margin: 0.25rem 0.6rem 1.75rem;
+}
+
+.lateral-marca .marca-logo {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.lateral p.lateral-titulo {
+  margin: 0 0 0 0.75rem;
+}
+
+.botao-elenco {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.botao-elenco-icone {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  flex: none;
+}
+
+@media (min-width: 901px) {
+  .lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 292px;
+    height: 100vh;
+    z-index: 6;
+    padding-top: 1.6rem;
+  }
+
+  .topo {
+    margin-left: 292px;
+  }
+
+  .topo .marca-nome {
+    display: none;
+  }
+
+  .topo .marca-sub {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 292px;
+  }
+}
+
+@media (max-width: 900px) {
+  .lateral-marca {
+    display: none;
+  }
+}
+
 @media (max-width: 1200px) {
   .largura-form,
   .duas-colunas {
