@@ -187,9 +187,10 @@ textarea {
 .botao {
   min-height: var(--alvo);
   padding: 0.5rem 1.1rem;
-  border-radius: 999px;
-  border: 1px solid var(--linha-forte);
+  border-radius: var(--raio-p);
+  border: 1px solid #d0dbd2;
   background: var(--superficie);
+  color: var(--primaria-forte);
   cursor: pointer;
   font-weight: 600;
   transition: background-color 0.15s, border-color 0.15s;
@@ -201,14 +202,14 @@ textarea {
 }
 
 .botao-primario {
-  background: var(--primaria);
-  border-color: var(--primaria);
-  color: var(--sobre-primaria);
+  background: var(--destaque);
+  border-color: var(--destaque-borda);
+  color: var(--sobre-destaque);
 }
 
 .botao-primario:hover {
-  background: var(--primaria-forte);
-  border-color: var(--primaria-forte);
+  background: #b8e46f;
+  border-color: #a9d460;
 }
 
 .botao-topo {
@@ -229,6 +230,13 @@ textarea {
 .botao-contorno-perigo:hover {
   border-color: var(--risco);
   background: var(--risco-suave);
+}
+
+.botao-contorno-perigo.botao-perigo,
+.botao-contorno-perigo.botao-perigo:hover {
+  background: var(--risco);
+  border-color: var(--risco);
+  color: #ffffff;
 }
 
 .botao-pequeno {
@@ -1406,7 +1414,6 @@ textarea {
   max-width: 90ch;
 }
 
-/* tema raia verde */
 h1 {
   letter-spacing: -0.03em;
 }
@@ -1431,38 +1438,6 @@ h2 {
   border-radius: var(--raio-p);
   background: var(--superficie);
   color: var(--tinta);
-}
-
-.botao {
-  border-radius: var(--raio-p);
-  border-color: #d0dbd2;
-  color: var(--primaria-forte);
-}
-
-.botao:hover {
-  background: var(--primaria-suave);
-  border-color: #d0dbd2;
-}
-
-.botao-primario {
-  background: var(--destaque);
-  border-color: var(--destaque-borda);
-  color: var(--sobre-destaque);
-}
-
-.botao-primario:hover {
-  background: #b8e46f;
-  border-color: #a9d460;
-  color: var(--sobre-destaque);
-}
-
-.botao-perigo,
-.botao-perigo:hover {
-  color: #ffffff;
-}
-
-.botao-contorno-perigo {
-  color: var(--risco);
 }
 
 .lateral {
