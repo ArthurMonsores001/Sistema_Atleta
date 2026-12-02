@@ -22,12 +22,23 @@ export function Sidebar({ selecionado, onAbrir, onCadastrar }: Props) {
 
   return (
     <aside className="lateral" aria-label="Jogadores">
+      <div className="lateral-marca">
+        <img className="marca-logo" src="/raia.svg" alt="" />
+        Raia
+      </div>
+      <p className="lateral-titulo">Área de trabalho</p>
       <button
         type="button"
         className={`botao-elenco${selecionado ? '' : ' ativo'}`}
         aria-current={selecionado ? undefined : 'page'}
         onClick={() => onAbrir(null)}
       >
+        <svg className="botao-elenco-icone" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" />
+          <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" />
+          <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" />
+          <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" />
+        </svg>
         Visão do elenco
       </button>
       <h2 className="lateral-titulo">Relação de jogadores</h2>
